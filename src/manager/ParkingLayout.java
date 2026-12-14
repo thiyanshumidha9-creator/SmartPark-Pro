@@ -8,7 +8,7 @@ import model.Vehicle;
 import util.ParkingConstants;
 
 /**
- * Manages the 2D array of mall parking slots (3 floors x 10 slots per floor).
+ * Manages the 2D array of mall parking slots (5 floors x 10 slots per floor).
  */
 public class ParkingLayout {
 
@@ -121,6 +121,17 @@ public class ParkingLayout {
 
     public ParkingSlot getSlot(int floorIndex, int slotIndex) {
         return grid[floorIndex][slotIndex];
+    }
+
+    /**
+     * Releases all in-memory slots before reloading authoritative state from MySQL.
+     */
+    public void resetAllSlots() {
+        for (int f = 0; f < grid.length; f++) {
+            for (int s = 0; s < grid[f].length; s++) {
+                grid[f][s].release();
+            }
+        }
     }
 
     /**

@@ -1,0 +1,12 @@
+# SmartPark Pro - MySQL Database Configuration
+# Copy this file to config/db.properties and fill in your local MySQL credentials.
+# Never commit config/db.properties to version control.
+
+db.host=localhost
+db.port=3306
+db.name=smartpark_pro
+db.user=root
+db.password=
+db.useSSL=false
+db.allowPublicKeyRetrieval=true
+db.serverTimezone=UTC

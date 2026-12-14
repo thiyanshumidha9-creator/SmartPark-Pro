@@ -7,7 +7,7 @@ import util.ParkingConstants;
  */
 public class Bike extends Vehicle {
 
-    private final boolean hasHelmetStorage;
+    private boolean hasHelmetStorage;
 
     public Bike(String vehicleNumber, String ownerName, String ownerPhone, boolean hasHelmetStorage) {
         super(vehicleNumber, ownerName, ownerPhone, ParkingConstants.VEHICLE_TYPE_BIKE);
@@ -16,6 +16,10 @@ public class Bike extends Vehicle {
 
     public boolean hasHelmetStorage() {
         return hasHelmetStorage;
+    }
+
+    public void setHasHelmetStorage(boolean hasHelmetStorage) {
+        this.hasHelmetStorage = hasHelmetStorage;
     }
 
     @Override

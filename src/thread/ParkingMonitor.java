@@ -1,24 +1,43 @@
 package thread;
 
+import java.util.ArrayList;
 import manager.ParkingManager;
 import model.AvailabilitySnapshot;
+import model.OverstayAlert;
 import util.ParkingConstants;
 
 /**
- * Read-only background monitor thread that periodically captures parking availability
- * snapshots via synchronized access and stores them in MonitorLog.
- * It does not modify parking records or write over interactive console prompts.
+ * Background monitor & producer thread.
+ * Periodically captures parking availability snapshots into MonitorLog and
+ * produces OverstayAlert items into AlertQueue for AlertProcessorThread to consume.
+ * Never prints over interactive console prompts or releases overstay vehicles.
  */
 public class ParkingMonitor implements Runnable {
 
     private final ParkingManager parkingManager;
     private final MonitorLog monitorLog;
+    private final AlertQueue alertQueue;
+    private final long intervalMs;
     private volatile boolean running;
     private Thread monitorThread;
 
     public ParkingMonitor(ParkingManager parkingManager, MonitorLog monitorLog) {
+        this(parkingManager, monitorLog, new AlertQueue(20), ParkingConstants.MONITOR_INTERVAL_MS);
+    }
+
+    public ParkingMonitor(ParkingManager parkingManager, MonitorLog monitorLog, AlertQueue alertQueue) {
+        this(parkingManager, monitorLog, alertQueue, ParkingConstants.MONITOR_INTERVAL_MS);
+    }
+
+    public ParkingMonitor(
+            ParkingManager parkingManager,
+            MonitorLog monitorLog,
+            AlertQueue alertQueue,
+            long intervalMs) {
         this.parkingManager = parkingManager;
         this.monitorLog = monitorLog;
+        this.alertQueue = alertQueue;
+        this.intervalMs = Math.max(50L, intervalMs);
         this.running = false;
     }
 
@@ -27,7 +46,7 @@ public class ParkingMonitor implements Runnable {
             return;
         }
         running = true;
-        monitorThread = new Thread(this, "SmartPark-Monitor");
+        monitorThread = new Thread(this, "SmartPark-MonitorProducer");
         monitorThread.setDaemon(true);
         monitorThread.start();
     }
@@ -38,8 +57,21 @@ public class ParkingMonitor implements Runnable {
             AvailabilitySnapshot snapshot = parkingManager.getAvailabilitySnapshot();
             monitorLog.recordSnapshot(snapshot);
 
+            ArrayList<OverstayAlert> pendingAlerts = parkingManager.scanPendingOverstayAlerts();
+            for (OverstayAlert alert : pendingAlerts) {
+                if (!running || Thread.currentThread().isInterrupted()) {
+                    break;
+                }
+                try {
+                    alertQueue.enqueue(alert);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    break;
+                }
+            }
+
             try {
-                Thread.sleep(ParkingConstants.MONITOR_INTERVAL_MS);
+                Thread.sleep(intervalMs);
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
                 break;
@@ -50,6 +82,7 @@ public class ParkingMonitor implements Runnable {
 
     public void stopMonitor() {
         running = false;
+        alertQueue.requestShutdown();
         if (monitorThread != null) {
             monitorThread.interrupt();
             try {

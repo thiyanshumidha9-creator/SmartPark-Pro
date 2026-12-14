@@ -1,11 +1,12 @@
 package model;
 
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import util.ConsoleFormatter;
 import util.DateTimeHelper;
 
 /**
- * Completed parking record stored in history and persisted to disk.
+ * Completed parking record stored in history and persisted to disk/database.
  */
 public class ParkingHistoryRecord implements Comparable<ParkingHistoryRecord> {
 
@@ -15,6 +16,7 @@ public class ParkingHistoryRecord implements Comparable<ParkingHistoryRecord> {
     private final String slotId;
     private final LocalDateTime entryTime;
     private final LocalDateTime exitTime;
+    private final long durationMinutes;
     private final long billedHours;
     private final double feePaid;
 
@@ -27,14 +29,44 @@ public class ParkingHistoryRecord implements Comparable<ParkingHistoryRecord> {
             LocalDateTime exitTime,
             long billedHours,
             double feePaid) {
+        this(
+                ticketId,
+                vehicleNumber,
+                vehicleType,
+                slotId,
+                entryTime,
+                exitTime,
+                computeDurationMinutes(entryTime, exitTime),
+                billedHours,
+                feePaid);
+    }
+
+    public ParkingHistoryRecord(
+            String ticketId,
+            String vehicleNumber,
+            String vehicleType,
+            String slotId,
+            LocalDateTime entryTime,
+            LocalDateTime exitTime,
+            long durationMinutes,
+            long billedHours,
+            double feePaid) {
         this.ticketId = ticketId;
         this.vehicleNumber = vehicleNumber;
         this.vehicleType = vehicleType;
         this.slotId = slotId;
         this.entryTime = entryTime;
         this.exitTime = exitTime;
+        this.durationMinutes = durationMinutes;
         this.billedHours = billedHours;
         this.feePaid = feePaid;
+    }
+
+    private static long computeDurationMinutes(LocalDateTime entryTime, LocalDateTime exitTime) {
+        if (entryTime == null || exitTime == null) {
+            return 0L;
+        }
+        return Math.max(0L, ChronoUnit.MINUTES.between(entryTime, exitTime));
     }
 
     public String getTicketId() {
@@ -59,6 +91,10 @@ public class ParkingHistoryRecord implements Comparable<ParkingHistoryRecord> {
 
     public LocalDateTime getExitTime() {
         return exitTime;
+    }
+
+    public long getDurationMinutes() {
+        return durationMinutes;
     }
 
     public long getBilledHours() {

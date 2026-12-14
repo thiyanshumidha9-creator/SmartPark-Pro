@@ -7,7 +7,7 @@ import util.ParkingConstants;
  */
 public class Car extends Vehicle {
 
-    private final String bodyType;
+    private String bodyType;
 
     public Car(String vehicleNumber, String ownerName, String ownerPhone, String bodyType) {
         super(vehicleNumber, ownerName, ownerPhone, ParkingConstants.VEHICLE_TYPE_CAR);
@@ -16,6 +16,10 @@ public class Car extends Vehicle {
 
     public String getBodyType() {
         return bodyType;
+    }
+
+    public void setBodyType(String bodyType) {
+        this.bodyType = bodyType;
     }
 
     @Override

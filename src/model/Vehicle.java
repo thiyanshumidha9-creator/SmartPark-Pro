@@ -1,5 +1,6 @@
 package model;
 
+import java.time.LocalDateTime;
 import util.ParkingConstants;
 
 /**
@@ -7,16 +8,38 @@ import util.ParkingConstants;
  */
 public abstract class Vehicle implements Comparable<Vehicle> {
 
+    private int vehicleId;
     private final String vehicleNumber;
     private String ownerName;
     private String ownerPhone;
     private final String vehicleType;
+    private LocalDateTime registrationDate;
 
     protected Vehicle(String vehicleNumber, String ownerName, String ownerPhone, String vehicleType) {
+        this.vehicleId = 0;
         this.vehicleNumber = vehicleNumber;
         this.ownerName = ownerName;
         this.ownerPhone = ownerPhone;
         this.vehicleType = vehicleType;
+        this.registrationDate = LocalDateTime.now();
+    }
+
+    public int getVehicleId() {
+        return vehicleId;
+    }
+
+    public void setVehicleId(int vehicleId) {
+        this.vehicleId = vehicleId;
+    }
+
+    public LocalDateTime getRegistrationDate() {
+        return registrationDate;
+    }
+
+    public void setRegistrationDate(LocalDateTime registrationDate) {
+        if (registrationDate != null) {
+            this.registrationDate = registrationDate;
+        }
     }
 
     public String getVehicleNumber() {

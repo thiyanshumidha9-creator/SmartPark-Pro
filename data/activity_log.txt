@@ -1,0 +1,18 @@
+SmartPark Pro - Persistent Activity Log Export
+Exported At: 2026-12-15 00:02:41
+Timestamp           | Activity Type        | Vehicle      | Description
+------------------------------------------------------------------------------------
+[2026-12-14 23:50:48] FEE_CALCULATED       | HR70Q3330    | Fee collected: Rs. 40.00 for 3 min (1 billed hr)
+[2026-12-14 23:50:48] VEHICLE_EXIT         | HR70Q3330    | Exited slot F1-C05 (Ticket TKT-1009)
+[2026-12-14 23:47:27] TICKET_GENERATED     | HR70Q3330    | Generated ticket TKT-1009 by Default Gate Attendant
+[2026-12-14 23:47:27] SLOT_ALLOCATED       | HR70Q3330    | Assigned slot F1-C05 (CAR)
+[2026-12-14 23:47:27] VEHICLE_ENTRY        | HR70Q3330    | Vehicle entered via Gate G1
+[2026-12-14 23:47:27] VEHICLE_REGISTERED   | HR70Q3330    | Registered CAR (ArmanDeep Singh)
+[2026-12-14 21:04:14] OVERSTAY_ALERT       | HR097433     | OVERSTAY ALERT for HR097433 (Owner: PAYAL, Slot: F1-C06, Duration: 19d 3h 11m) - manual exit required
+[2026-12-14 21:04:14] OVERSTAY_DETECTED    | HR097433     | Vehicle exceeded 24h limit (19d 3h 11m) at slot F1-C06 [Ticket TKT-1008]
+[2026-12-14 21:04:14] OVERSTAY_ALERT       | MH14TR9901   | OVERSTAY ALERT for MH14TR9901 (Owner: Vikram Logistics, Slot: F1-T08, Duration: 19d 3h 58m) - manual exit required
+[2026-12-14 21:04:14] OVERSTAY_DETECTED    | MH14TR9901   | Vehicle exceeded 24h limit (19d 3h 58m) at slot F1-T08 [Ticket TKT-1003]
+[2026-12-14 21:04:14] OVERSTAY_ALERT       | MH12BK1024   | OVERSTAY ALERT for MH12BK1024 (Owner: Aarav Sharma, Slot: F1-B01, Duration: 19d 4h 33m) - manual exit required
+[2026-12-14 21:04:14] OVERSTAY_DETECTED    | MH12BK1024   | Vehicle exceeded 24h limit (19d 4h 33m) at slot F1-B01 [Ticket TKT-1001]
+[2026-12-14 21:04:14] OVERSTAY_ALERT       | MH12CR4589   | OVERSTAY ALERT for MH12CR4589 (Owner: Sneha Kapoor, Slot: F1-C04, Duration: 19d 5h 28m) - manual exit required
+[2026-12-14 21:04:14] OVERSTAY_DETECTED    | MH12CR4589   | Vehicle exceeded 24h limit (19d 5h 28m) at slot F1-C04 [Ticket TKT-1002]

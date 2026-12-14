@@ -1,7 +1,9 @@
 package model;
 
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import util.DateTimeHelper;
+import util.ParkingConstants;
 
 /**
  * Represents a parking ticket issued when a vehicle enters a mall slot.
@@ -15,6 +17,9 @@ public class ParkingTicket implements Comparable<ParkingTicket> {
     private final LocalDateTime entryTime;
     private LocalDateTime exitTime;
     private boolean active;
+    private String parkingStatus;
+    private double parkingFee;
+    private boolean overstayAlerted;
 
     public ParkingTicket(
             String ticketId,
@@ -29,6 +34,9 @@ public class ParkingTicket implements Comparable<ParkingTicket> {
         this.entryTime = entryTime;
         this.exitTime = null;
         this.active = true;
+        this.parkingStatus = "ACTIVE";
+        this.parkingFee = 0.0;
+        this.overstayAlerted = false;
     }
 
     public String getTicketId() {
@@ -59,9 +67,65 @@ public class ParkingTicket implements Comparable<ParkingTicket> {
         return active;
     }
 
+    public String getParkingStatus() {
+        return parkingStatus;
+    }
+
+    public void setParkingStatus(String parkingStatus) {
+        this.parkingStatus = parkingStatus;
+        this.active = !"CLOSED".equalsIgnoreCase(parkingStatus);
+    }
+
+    public double getParkingFee() {
+        return parkingFee;
+    }
+
+    public void setParkingFee(double parkingFee) {
+        this.parkingFee = parkingFee;
+    }
+
+    public boolean isOverstayAlerted() {
+        return overstayAlerted;
+    }
+
+    public void setOverstayAlerted(boolean overstayAlerted) {
+        this.overstayAlerted = overstayAlerted;
+    }
+
     public void markExited(LocalDateTime exitTime) {
         this.exitTime = exitTime;
         this.active = false;
+        this.parkingStatus = "CLOSED";
+    }
+
+    public void markExited(LocalDateTime exitTime, double parkingFee) {
+        this.exitTime = exitTime;
+        this.parkingFee = parkingFee;
+        this.active = false;
+        this.parkingStatus = "CLOSED";
+    }
+
+    public long getElapsedMinutes(LocalDateTime referenceTime) {
+        LocalDateTime end = referenceTime != null ? referenceTime : LocalDateTime.now();
+        if (entryTime == null || end.isBefore(entryTime)) {
+            return 0L;
+        }
+        return ChronoUnit.MINUTES.between(entryTime, end);
+    }
+
+    public boolean isOverstay(LocalDateTime referenceTime) {
+        return getElapsedMinutes(referenceTime) >= ParkingConstants.OVERSTAY_THRESHOLD_HOURS * 60L;
+    }
+
+    public String getDurationCategory(LocalDateTime referenceTime) {
+        long minutes = getElapsedMinutes(referenceTime);
+        if (minutes >= ParkingConstants.OVERSTAY_THRESHOLD_HOURS * 60L) {
+            return "OVERSTAY";
+        }
+        if (minutes >= ParkingConstants.WARNING_THRESHOLD_HOURS * 60L) {
+            return "WARNING";
+        }
+        return "NORMAL";
     }
 
     @Override
@@ -83,6 +147,6 @@ public class ParkingTicket implements Comparable<ParkingTicket> {
                 slot.getSlotId(),
                 DateTimeHelper.format(entryTime),
                 attendantName,
-                active ? "ACTIVE" : "CLOSED");
+                parkingStatus != null ? parkingStatus : (active ? "ACTIVE" : "CLOSED"));
     }
 }

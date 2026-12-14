@@ -1,2 +1,10 @@
 out/
 *.class
+config/db.properties
+
+# Generated backups
+data/backups/
+
+# IDE files
+.idea/
+.vscode/

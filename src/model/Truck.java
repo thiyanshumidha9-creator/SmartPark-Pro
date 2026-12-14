@@ -7,7 +7,7 @@ import util.ParkingConstants;
  */
 public class Truck extends Vehicle {
 
-    private final double loadCapacityTons;
+    private double loadCapacityTons;
 
     public Truck(String vehicleNumber, String ownerName, String ownerPhone, double loadCapacityTons) {
         super(vehicleNumber, ownerName, ownerPhone, ParkingConstants.VEHICLE_TYPE_TRUCK);
@@ -16,6 +16,10 @@ public class Truck extends Vehicle {
 
     public double getLoadCapacityTons() {
         return loadCapacityTons;
+    }
+
+    public void setLoadCapacityTons(double loadCapacityTons) {
+        this.loadCapacityTons = loadCapacityTons;
     }
 
     @Override
